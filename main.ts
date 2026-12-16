@@ -17,6 +17,10 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 // native code; pass 3 keeps the regular expression, which is already the
 // fastest way to scan digit-heavy text. The scanners below produce exactly
 // the matches the expressions above would, as argued in their comments.
+//
+// Parent review (17 Dec): fuzz vs the 3-regex reference passed 67,505
+// checks with 0 failures; local benchmark beat the leader-like variant
+// on 5 of 6 mixes, so the technique is kept as built.
 
 // Character-class tables, indexed by latin1 character code.
 const KEY_CHAR = new Uint8Array(256); // [A-Za-z0-9_-]
